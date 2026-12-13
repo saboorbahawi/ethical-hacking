@@ -1,0 +1,161 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Network devices quiz</title>
+<meta name="claude:search" content="An interactive 15-question quiz on network devices and media: hubs, switches, routers, firewalls, IDS/IPS, cables, wireless and NICs. Click an answer to get instant feedback, then see your score and review missed questions. Basic knowledge check for networking students.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one centered column, one question at a time, progress bar on top */
+:root{
+  --bg:#f3f6f8; --card:#ffffff; --fg:#14232e; --muted:#5b6b77; --line:#d5dee5;
+  --accent:#0b6e8a; --accent-fg:#ffffff; --accent-soft:#dff0f5;
+  --good:#17803d; --good-soft:#dcf3e4; --bad:#b42318; --bad-soft:#fbe4e1;
+  --font-body:'Inter',system-ui,sans-serif; --font-head:'Space Grotesk','Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1a22; --card:#162630; --fg:#e6eef3; --muted:#94a7b4; --line:#2a3d4a;
+  --accent:#4fb8d6; --accent-fg:#06222c; --accent-soft:#17384a;
+  --good:#5bd18a; --good-soft:#143a26; --bad:#ff8a7e; --bad-soft:#4a1d19; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1a22; --card:#162630; --fg:#e6eef3; --muted:#94a7b4; --line:#2a3d4a;
+  --accent:#4fb8d6; --accent-fg:#06222c; --accent-soft:#17384a;
+  --good:#5bd18a; --good-soft:#143a26; --bad:#ff8a7e; --bad-soft:#4a1d19; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.5;
+  padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:var(--font-head);font-size:clamp(1.6rem,5vw,2.1rem);line-height:1.15;margin:0;text-wrap:balance}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.part{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h2{font-family:var(--font-head);font-size:clamp(1.15rem,3.5vw,1.4rem);line-height:1.3;margin:0;text-wrap:balance}
+.opts{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.opt{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;color:inherit;
+  background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;min-width:0}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt:disabled{cursor:default}
+.key{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;
+  font-size:13px;font-weight:600;color:var(--muted);background:var(--card)}
+.txt{padding-top:2px;overflow-wrap:anywhere}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.correct .key{background:var(--good);border-color:var(--good);color:var(--card)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .key{background:var(--bad);border-color:var(--bad);color:var(--card)}
+.fb{border-radius:8px;padding:12px 14px;font-size:15px}
+.fb b{display:block;margin-bottom:2px}
+.fb.ok{background:var(--good-soft);color:var(--fg);border:1px solid var(--good)}
+.fb.no{background:var(--bad-soft);color:var(--fg);border:1px solid var(--bad)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;border:0;border-radius:8px;padding:11px 20px;cursor:pointer;background:var(--accent);color:var(--accent-fg)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.score{font-family:var(--font-head);font-size:clamp(2.6rem,10vw,3.6rem);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.score small{font-size:.4em;color:var(--muted);font-weight:500}
+.review{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.review li{border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+.review .q{font-weight:600}
+.review .a{color:var(--muted)}
+.review .a b{color:var(--good)}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style>
+
+<main>
+  <header>
+    <span class="eyebrow">Module 2 · Network devices and media</span>
+    <h1>Basic knowledge check</h1>
+  </header>
+  <div>
+    <div class="meta"><span id="count">Question 1 of 15</span><span id="live">Score: 0</span></div>
+    <div class="bar" role="progressbar" aria-label="Quiz progress" id="bar"><i id="fill"></i></div>
+  </div>
+  <section class="card" id="card" aria-live="polite"></section>
+</main>
+
+<script>
+var Q = [
+ {p:"Part A · Multiple choice",q:"Which device repeats every signal it receives out of all other ports?",o:["Hub","Switch","Router","Modem"],a:0,w:"A hub does not read addresses. It repeats everything to every port."},
+ {p:"Part A · Multiple choice",q:"A switch forwards frames using which type of address?",o:["IP address","MAC address","Website address","Email address"],a:1,w:"A switch works at Layer 2 and keeps a MAC address table."},
+ {p:"Part A · Multiple choice",q:"Which device connects different networks and forwards packets using IP addresses?",o:["Hub","Switch","Router","Network card"],a:2,w:"A router works at Layer 3 and uses a routing table."},
+ {p:"Part A · Multiple choice",q:"Which device lets wireless devices connect to a wired network?",o:["Wireless access point","Hub","Coaxial cable","Load balancer"],a:0,w:"An access point bridges Wi-Fi clients onto the Ethernet LAN."},
+ {p:"Part A · Multiple choice",q:"What is the main job of a firewall?",o:["Store files for users","Make the Wi-Fi signal stronger","Control which traffic is allowed in or out, based on rules","Give each computer a MAC address"],a:2,w:"A firewall is the basic gatekeeper. It allows or denies traffic by rules."},
+ {p:"Part A · Multiple choice",q:"Which system can detect suspicious activity and also block it?",o:["IDS","IPS","Hub","Modem"],a:1,w:"An IDS only detects and alerts. An IPS sits in line and can block."},
+ {p:"Part A · Multiple choice",q:"Which cable sends data as pulses of light?",o:["UTP (twisted pair)","Coaxial cable","Fiber optic cable","Rollover cable"],a:2,w:"Fiber carries light through thin glass strands and is immune to electromagnetic interference."},
+ {p:"Part A · Multiple choice",q:"What is the maximum length of one Ethernet twisted-pair cable segment?",o:["10 meters","100 meters","1,000 meters","10 kilometers"],a:1,w:"Ethernet over copper is limited to 100 meters per segment."},
+ {p:"Part A · Multiple choice",q:"Which short-range wireless technology (about 10 meters) is commonly used for headphones and keyboards?",o:["Bluetooth","Satellite","5G","Fiber"],a:0,w:"Bluetooth is used for personal area networks such as headphones, watches and keyboards."},
+ {p:"Part A · Multiple choice",q:"What does a Network Interface Card (NIC) have that identifies it with a unique hardware address?",o:["An SSID","A routing table","A firewall rule","A MAC address"],a:3,w:"The manufacturer assigns each NIC a unique 48-bit MAC address."},
+ {p:"Part B · True or false",q:"A hub sends data only to the destination device.",o:["True","False"],a:1,w:"False. A hub sends data to every other port, so every device receives it."},
+ {p:"Part B · True or false",q:"A router separates broadcast domains.",o:["True","False"],a:0,w:"True. Broadcasts do not cross a router."},
+ {p:"Part B · True or false",q:"RJ-45 is the connector used with twisted pair Ethernet cable.",o:["True","False"],a:0,w:"True. RJ-45 is the standard connector for twisted pair LAN cables."},
+ {p:"Part B · True or false",q:"A Wi-Fi signal can be received by anyone within range.",o:["True","False"],a:0,w:"True. Radio waves travel through the air, so encryption and authentication matter."},
+ {p:"Part B · True or false",q:"In promiscuous mode, a NIC accepts all frames it sees, even those meant for other devices.",o:["True","False"],a:0,w:"True. Packet sniffers such as Wireshark use this mode."}
+];
+var i=0, score=0, missed=[], locked=false;
+var card=document.getElementById('card'), fill=document.getElementById('fill'),
+    count=document.getElementById('count'), live=document.getElementById('live'),
+    bar=document.getElementById('bar');
+var L="ABCD";
+
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+function progress(done){
+  var pct=Math.round(done/Q.length*100);
+  fill.style.width=pct+'%'; bar.setAttribute('aria-valuenow',pct);
+  live.textContent='Score: '+score;
+}
+
+function show(){
+  locked=false; var x=Q[i];
+  count.textContent='Question '+(i+1)+' of '+Q.length;
+  progress(i);
+  var h='<span class="part">'+x.p+'</span><h2>'+esc(x.q)+'</h2><ul class="opts">';
+  x.o.forEach(function(t,k){
+    h+='<li><button class="opt" data-k="'+k+'"><span class="key">'+L[k]+'</span><span class="txt">'+esc(t)+'</span></button></li>';
+  });
+  h+='</ul><div id="fb"></div><div class="row"><span></span><button class="btn" id="next" hidden></button></div>';
+  card.innerHTML=h;
+  card.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){pick(+b.dataset.k)})});
+}
+
+function pick(k){
+  if(locked) return; locked=true;
+  var x=Q[i], ok=(k===x.a);
+  if(ok) score++; else missed.push({i:i,k:k});
+  card.querySelectorAll('.opt').forEach(function(b,n){
+    b.disabled=true;
+    if(n===x.a) b.classList.add('correct');
+    else if(n===k) b.classList.add('wrong');
+  });
+  document.getElementById('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Correct':'Not quite')+
+    '</b>'+(ok?'':'The answer is '+L[x.a]+'. ')+esc(x.w)+'</div>';
+  progress(i+1);
+  var n=document.getElementById('next');
+  n.hidden=false; n.textContent=(i===Q.length-1)?'See results':'Next question';
+  n.onclick=function(){ if(i===Q.length-1) finish(); else {i++; show();} };
+  n.focus();
+}
+
+function finish(){
+  var pct=Math.round(score/Q.length*100);
+  var msg=pct>=80?'Strong grasp of the basics.':pct>=60?'Good start. Review the questions below.':'Reread the module, then try again.';
+  count.textContent='Finished'; progress(Q.length);
+  var h='<span class="part">Results</span><div class="score">'+score+'<small> / '+Q.length+'</small></div><p style="margin:0">'+pct+'%. '+msg+'</p>';
+  if(missed.length){
+    h+='<ul class="review">';
+    missed.forEach(function(m){
+      var x=Q[m.i];
+      h+='<li><div class="q">'+(m.i+1)+'. '+esc(x.q)+'</div><div class="a">Your answer: '+esc(x.o[m.k])+'. Correct: <b>'+esc(x.o[x.a])+'</b></div></li>';
+    });
+    h+='</ul>';
+  } else h+='<p style="margin:0">No missed questions.</p>';
+  h+='<div class="row"><span></span><button class="btn ghost" id="again">Try again</button></div>';
+  card.innerHTML=h;
+  document.getElementById('again').onclick=function(){i=0;score=0;missed=[];show()};
+}
+show();
+</script>
+
+</body></html>
